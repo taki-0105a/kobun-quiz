@@ -1,0 +1,116 @@
+/* 古文文法テスト（ホーム画面アプリ版）
+   色・字・部品は DESIGN.md に従う。ライトテーマ固定（DESIGN.md 1章）。
+   背景に色を敷く要素は、必ず背景色と文字色を対で指定する。 */
+:root {
+  --ink: #333333;     /* 本文・解説の文字 */
+  --accent: #B91C1C;  /* 朱色：問われている対象語・解説の左罫 */
+  --navy: #1F3A5F;    /* 基調色：見出し・本文カードの左罫・正解 */
+  --paper: #F7F9FB;   /* 本文カードの地 */
+  --gray: #E5E7EB;    /* 不正解の選択肢 */
+  --muted: #667;      /* 出典・補助 */
+  --bg: #FFFFFF;
+  --line: #D1D5DB;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.app-header, main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.app-header { padding-top: 20px; }
+.app-header h1 { color: var(--navy); background: var(--bg); font-size: 26px; margin: 0; }
+.app-header .sub { color: var(--muted); background: var(--bg); margin: 2px 0 16px; font-size: 14px; }
+main { padding-bottom: 40px; }
+
+.loading, .note { color: var(--muted); background: var(--bg); }
+
+/* 出題設定 */
+fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+legend, .label { font-weight: 600; font-size: 14px; color: var(--ink); background: var(--bg); margin-bottom: 6px; padding: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg label, .chk label {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; background: var(--bg); color: var(--ink); cursor: pointer;
+}
+.seg input:checked + span, .chk input:checked + span { color: var(--navy); font-weight: 700; }
+.seg label:has(input:checked), .chk label:has(input:checked) { border-color: var(--navy); background: #EEF2F7; color: var(--navy); }
+.seg input, .chk input { accent-color: var(--navy); }
+.chk { display: flex; flex-wrap: wrap; gap: 8px; }
+
+select {
+  width: 100%; font-size: 16px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink);
+  margin-bottom: 14px;
+}
+input[type=range] { width: 100%; accent-color: var(--navy); }
+.count-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); background: var(--bg); }
+
+.btn {
+  display: block; width: 100%; font-size: 17px; padding: 14px 16px; margin: 8px 0;
+  border-radius: 6px; border: 1px solid var(--navy); cursor: pointer; text-align: center;
+  background: var(--bg); color: var(--navy); font-family: inherit;
+}
+.btn.primary { background: var(--navy); color: #FFFFFF; font-weight: 700; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.quiet { border-color: var(--line); color: var(--muted); background: var(--bg); font-size: 15px; padding: 10px; }
+
+/* 出題中 */
+.progress { height: 6px; background: var(--gray); border-radius: 3px; overflow: hidden; margin: 4px 0 6px; }
+.progress > div { height: 100%; background: var(--navy); }
+.progress-text { font-size: 14px; color: var(--muted); background: var(--bg); }
+
+.text-card {
+  border-left: 4px solid var(--navy); padding: 12px 16px; margin: 10px 0;
+  background: var(--paper); color: var(--ink);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 20px; line-height: 1.9;
+}
+.text-card.small { font-size: 18px; }
+.target { color: var(--accent); font-weight: 700; }
+.source { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.prompt { font-weight: 700; margin: 14px 0 8px; }
+
+.choice {
+  display: block; width: 100%; text-align: left; font-size: 17px; line-height: 1.5;
+  padding: 12px 14px; margin: 8px 0; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit;
+}
+.choice:active { background: var(--paper); }
+.choice.correct { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+.choice.wrong { background: var(--gray); color: var(--ink); border-color: var(--gray); }
+.choice:disabled { cursor: default; opacity: 1; }
+
+.verdict { font-weight: 700; padding: 8px 14px; border-radius: 6px; margin: 12px 0 6px; }
+.verdict.ok { background: #E7EEF6; color: var(--navy); }
+.verdict.ng { background: #FBEAEA; color: var(--accent); }
+
+.explanation { border-left: 3px solid var(--accent); padding: 8px 14px; margin-top: 8px; line-height: 1.8; background: var(--bg); color: var(--ink); }
+details { margin: 8px 0; }
+summary { cursor: pointer; color: var(--navy); background: var(--bg); }
+details > div { padding: 6px 14px; background: var(--bg); color: var(--ink); }
+
+/* 結果 */
+.score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 16px; }
+.score div { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 10px; text-align: center; }
+.score b { display: block; font-size: 22px; color: var(--navy); }
+.score span { font-size: 13px; color: var(--muted); }
+h2 { color: var(--navy); background: var(--bg); font-size: 20px; margin: 16px 0 8px; }
+h3 { color: var(--ink); background: var(--bg); font-size: 16px; margin: 16px 0 6px; }
+.wrong-item { border-top: 1px solid var(--line); padding: 8px 0; }
+.wrong-item ul { margin: 6px 0; padding-left: 20px; }
+
+.install-hint { font-size: 13px; color: var(--muted); background: var(--paper); border-radius: 6px; padding: 10px 12px; margin-top: 20px; }
