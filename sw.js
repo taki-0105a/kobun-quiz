@@ -1,6 +1,6 @@
 // 一度開けば、通信のない場所でも解けるようにする。
 // 画面の部品は先に保存したものを使い、問題データは通信できれば最新を取りに行く。
-const VERSION = 'kobun-quiz-v2';
+const VERSION = 'kobun-quiz-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const DATA = new URL('questions.json', self.location).href;

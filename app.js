@@ -75,7 +75,8 @@ function buildBank(questions) {
       const k = q.subCategory + '\u0000' + q._target;
       if (!ANSWER_POOLS.has(k)) ANSWER_POOLS.set(k, new Set());
       ANSWER_POOLS.get(k).add(q._answer);
-    } else if (q._style === 'meaning') {
+    } else if (q._style === 'meaning' && !q.promptText) {
+      // 設問文つきの問題（書き下し文を選ぶ問題など）の正解は、ほかの問題の誤答に回さない（iOS版と同じ）
       if (!MEANING_POOLS.has(q.subCategory)) MEANING_POOLS.set(q.subCategory, new Set());
       MEANING_POOLS.get(q.subCategory).add(q.meaning);
     }
