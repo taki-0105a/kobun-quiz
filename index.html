@@ -2,28 +2,30 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>古文文法テスト</title>
-<meta name="description" content="助動詞・助詞・敬語の識別、文学史、漢文句法の四択テスト">
-<meta name="theme-color" content="#1F3A5F">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="古文文法">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<title>古文文法テスト</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #FFFFFF; color: #333333;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.8; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px; }
+  h1 { color: #1F3A5F; background: #FFFFFF; font-size: 26px; margin: 0 0 16px; }
+  p { border-left: 4px solid #1F3A5F; background: #F7F9FB; color: #333333; padding: 12px 16px; margin: 0; }
+</style>
 </head>
 <body>
-<header class="app-header">
+<main>
   <h1>古文文法テスト</h1>
-  <p class="sub" id="subtitle">助動詞・助詞・敬語の識別／文学史／漢文句法</p>
-</header>
-<main id="app" aria-live="polite">
-  <p class="loading">問題を読み込んでいます…</p>
+  <p>古文文法テストの公開は、いったん終えました。<br>ご利用ありがとうございました。</p>
 </main>
-<script src="app.js"></script>
+<script>
+  // ホーム画面に置いた端末に残る、前の版の保存（Service Worker とキャッシュ）を消す
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+  }
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
+</script>
 </body>
 </html>
