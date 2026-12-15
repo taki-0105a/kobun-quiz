@@ -114,3 +114,5 @@ h3 { color: var(--ink); background: var(--bg); font-size: 16px; margin: 16px 0 6
 .wrong-item ul { margin: 6px 0; padding-left: 20px; }
 
 .install-hint { font-size: 13px; color: var(--muted); background: var(--paper); border-radius: 6px; padding: 10px 12px; margin-top: 20px; }
+/* 漢文の返り点：小さく、少し下げる（DESIGN.md 4章） */
+.kaeri { font-size: 0.55em; vertical-align: -0.1em; }

@@ -1,7 +1,7 @@
 {
   "name": "古文文法テスト",
   "short_name": "古文文法",
-  "description": "助動詞・助詞・敬語の識別と文学史の四択テスト",
+  "description": "助動詞・助詞・敬語の識別、文学史、漢文句法の四択テスト",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",

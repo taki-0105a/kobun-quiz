@@ -5,7 +5,7 @@
 
 const DATA_URL = 'questions.json';
 const HONORIFIC_TYPES = ['尊敬語', '謙譲語', '丁寧語'];
-const MAJOR_ORDER = ['助動詞', '助詞', '敬語', '文学史'];
+const MAJOR_ORDER = ['助動詞', '助詞', '敬語', '文学史', '漢文'];
 const DIFFICULTIES = ['基礎', '標準', '発展'];
 const NUMS = '①②③④';
 const WEAK_KEY = 'kobun-quiz.weak.v1';
@@ -122,13 +122,17 @@ function makeChoices(q, count = 4) {
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+// 漢文の返り点（Unicode の漢文記号）は、漢字と同じ大きさだと「一」「二」が漢数字に見えるので、小さく下げて描く（DESIGN.md 4章）
+function kaeri(html) {
+  return html.replace(/[\u3191-\u319F]+/g, m => `<span class="kaeri">${m}</span>`);
+}
 // 対象語は targetStart／targetLength の実位置で朱色にする（同じ語が2回出る本文があるため。DESIGN.md 4章）
 function highlighted(q) {
   const text = q.text || '';
   const chars = Array.from(text);  // JSON の位置は文字単位（Swift・Python と同じ数え方）
   const s = q.targetStart, n = q.targetLength;
-  if (s == null || n == null || s < 0 || n <= 0 || s + n > chars.length) return esc(text);
-  return esc(chars.slice(0, s).join('')) + '<span class="target">' + esc(chars.slice(s, s + n).join('')) + '</span>' + esc(chars.slice(s + n).join(''));
+  if (s == null || n == null || s < 0 || n <= 0 || s + n > chars.length) return kaeri(esc(text));
+  return kaeri(esc(chars.slice(0, s).join(''))) + '<span class="target">' + kaeri(esc(chars.slice(s, s + n).join(''))) + '</span>' + kaeri(esc(chars.slice(s + n).join('')));
 }
 function textCard(q, small) {
   if (!q.text) return '';
@@ -239,7 +243,7 @@ function renderQuiz() {
   let html = `<div class="progress-text">${esc(state.title)}　${state.idx + 1} / ${total} 問</div>
     <div class="progress"><div style="width:${(state.idx / total) * 100}%"></div></div>`;
   html += textCard(q);
-  html += `<p class="prompt">${esc(q._prompt)}</p>`;
+  html += `<p class="prompt">${kaeri(esc(q._prompt))}</p>`;
 
   const answered = state.selected !== null;
   html += state.choices.map((c, i) => {
@@ -323,7 +327,7 @@ async function main() {
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     buildBank(await res.json());
-    document.getElementById('subtitle').textContent = `助動詞・助詞・敬語の識別／文学史（全 ${QUIZZABLE.size} 問）`;
+    document.getElementById('subtitle').textContent = `助動詞・助詞・敬語の識別／文学史／漢文句法（全 ${QUIZZABLE.size} 問）`;
     render();
   } catch (e) {
     app.innerHTML = '<p class="note">問題を読み込めませんでした。通信のできる場所で、もう一度開いてください。</p>';
